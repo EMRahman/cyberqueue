@@ -1,0 +1,16 @@
+name = "cyberqueue"
+main = "src/worker.js"
+compatibility_date = "2026-11-26"
+workers_dev = true
+
+[assets]
+directory = "./public"
+run_worker_first = ["/api/*"]
+
+[[durable_objects.bindings]]
+name = "LINES"
+class_name = "Line"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Line"]

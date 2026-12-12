@@ -1,5 +1,7 @@
 # CyberQueue
 
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/EMRahman/cyberqueue)
+
 A digital queue for school fairs and community events. Hosts name a queue, save the private host link and display the QR code. Guests take a numbered ticket and watch the line advance on their phone. The host can pause new joins, call the next number or end the queue. Refreshing in the same browser restores the ticket using local storage.
 
 ## Run

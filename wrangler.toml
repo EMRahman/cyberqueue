@@ -3,6 +3,9 @@ main = "src/worker.js"
 compatibility_date = "2026-11-26"
 workers_dev = true
 
+[build]
+command = "npm run build"
+
 [assets]
 directory = "./public"
 run_worker_first = ["/api/*"]

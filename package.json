@@ -4,8 +4,8 @@
   "type":"module",
   "scripts":{
     "build":"node_modules/esbuild/bin/esbuild src/client.js --bundle --outfile=public/app.js",
-    "dev":"npm run build && node node_modules/wrangler/bin/wrangler.js dev",
-    "deploy":"npm run build && node node_modules/wrangler/bin/wrangler.js deploy",
+    "dev":"node node_modules/wrangler/bin/wrangler.js dev",
+    "deploy":"node node_modules/wrangler/bin/wrangler.js deploy",
     "test":"node --test"
   },
   "devDependencies":{"wrangler":"4.140.0","qrcode-terminal":"0.12.0","esbuild":"0.28.1"}

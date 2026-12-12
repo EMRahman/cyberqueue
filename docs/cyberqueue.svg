@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+<title>CyberQueue — Skip the line. Keep your spot.</title>
+<rect width="1200" height="400" rx="26" fill="#faf9f2"/>
+<g font-family="Arial, sans-serif" fill="#142f2b">
+  <g transform="translate(76 57) rotate(-9 22 22)">
+    <rect width="45" height="45" rx="11" fill="#09634e"/>
+    <path d="M13 32L32 13M13 13H32V32" fill="none" stroke="#cbf5db" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="135" y="93" font-size="41" letter-spacing="-2" font-weight="bold">CyberQueue</text>
+  <text x="70" y="215" font-size="99" letter-spacing="-6" font-weight="bold">Skip the line.</text>
+  <text x="70" y="313" font-size="98" letter-spacing="-5" fill="#09634e" font-family="Georgia, serif" font-style="italic">Keep your spot.</text>
+</g>
+<g transform="translate(730 16) scale(.81)" fill="none" stroke="#142f2b" stroke-width="3">
+<defs><path id="stub" d="M20 0H264Q284 0 284 20V266a17 17 0 0 0 0 34V350Q284 370 264 370H20Q0 370 0 350V300a17 17 0 0 0 0-34V20Q0 0 20 0Z"/></defs>
+<path d="M8 343C132 489 242 319 360 364S464 230 408 257S440 354 463 318" stroke-dasharray="7 8" stroke-width="2"/>
+<g transform="translate(108 26) rotate(10 142 185)">
+<use href="#stub" x="9" y="10" fill="#142f2b"/><use href="#stub" fill="#b8eed6"/>
+<path d="M24 283H260" stroke-dasharray="7 6" stroke-width="2"/>
+<g fill="#142f2b" stroke="none" font-family="Arial" text-anchor="middle" font-weight="bold">
+<text x="142" y="58" font-size="15" letter-spacing="3">YOUR TICKET</text>
+<text x="140" y="178" font-size="124" letter-spacing="-8">024</text>
+<rect x="61" y="206" width="162" height="41" rx="21"/>
+<text x="142" y="232" font-size="16" fill="#fffef6">3 people ahead</text></g>
+<path d="M42 330H242" stroke-width="36" stroke-dasharray="2 3 6 3 2 5 4 2 2 3 7 4 3 5 2 2"/>
+</g>
+<g transform="translate(91 110) rotate(-14)">
+<path fill="#ffbd55" d="M0-72L14-54 36-62 40-39 63-36 55-14 73 0 55 14 63 36 40 39 36 62 14 54 0 72-14 54-36 62-40 39-63 36-55 14-73 0-55-14-63-36-40-39-36-62-14-54Z"/>
+<path d="M-14-17v11M14-17v11M-24 7Q0 43 24 7" stroke-linecap="round" stroke-width="6"/>
+</g>
+<path d="M402 66l17-27m-4 42 29-10M39 242l6 20 20 6-20 6-6 20-6-20-20-6 20-6Z" stroke-linecap="round" fill="#ffbd55"/>
+</g>
+</svg>

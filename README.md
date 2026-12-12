@@ -1,8 +1,14 @@
-# CyberQueue
+![CyberQueue — Skip the line. Keep your spot.](docs/cyberqueue.svg)
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/EMRahman/cyberqueue)
 
 A digital queue for school fairs and community events. Hosts name a queue, save the private host link and display the QR code. Guests take a numbered ticket and watch the line advance on their phone. The host can pause new joins, call the next number or end the queue. Refreshing in the same browser restores the ticket using local storage.
+
+## Display or print the guest QR code
+
+On the host page, choose **Print QR** for a full-page poster or **Fullscreen** to show the code on an iPad. Both open [QR Slip](https://github.com/EMRahman/qr-slip) in a new tab with the queue name and guest link. The private host key stays in CyberQueue. For flyers or cut-out slips, cancel the print dialog and choose a layout in Print Studio.
+
+Use a public HTTPS queue address for guests on other devices. A code generated on localhost only works on the same device. Printed codes expire with the queue.
 
 ## Run
 

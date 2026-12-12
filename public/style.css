@@ -34,6 +34,9 @@ h2{font-size:32px;letter-spacing:-1px;overflow-wrap:anywhere;margin:14px 0 22px}
 .stats{background:#cbf5db;padding:20px;border-radius:14px;font-weight:bold}
 strong{display:block;font-size:72px;letter-spacing:-4px}
 .row>*{flex:1}
+.qr-tools a{padding:14px 6px;border:1px solid var(--green);border-radius:11px;color:var(--green);font-weight:bold;text-decoration:none}
+.qr-tools a:hover,.qr-tools a:focus-visible{background:#cbf5db}
+.qr-tools+small{margin-top:-6px}
 .alt{background:#e9efe9;color:inherit}
 canvas{width:min(210px,100%);margin:auto;image-rendering:pixelated}
 #error{color:#a13116;margin:16px auto;text-align:center}

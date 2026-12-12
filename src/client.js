@@ -52,7 +52,7 @@ function connect() {
   }
 }
 
-function render({host, ticket, called, total, paused, ended, expires}) {
+function render({name, host, ticket, called, total, paused, ended, expires}) {
   panel.inert = false
   const waiting = total - called
   const status = waiting + ' waiting · ' + total + ' of 100 tickets issued'
@@ -64,10 +64,19 @@ function render({host, ticket, called, total, paused, ended, expires}) {
       <button id="next" data-action="next">Call next →</button>
       <div class="row"><button class="alt" id="pause"></button><button class="alt" data-action="end">End queue</button></div>
       <canvas aria-label="Scan to join"></canvas>
+      <div class="row qr-tools">
+        <a id="print" target="_blank" rel="noopener noreferrer">Print QR</a>
+        <a id="fullscreen" target="_blank" rel="noopener noreferrer">Fullscreen</a>
+      </div>
+      <small>Opens QR Slip in a new tab with the guest link and queue name.</small>
       <button data-copy="guest">Copy guest link</button>
       <small>Show guests the QR code. Keep the host link private. Anyone with it can manage this queue.</small>
       <button class="plain" data-copy="host">Copy private host link</button>
       <small>Expires ${expiry}</small>`
+      const params = new URLSearchParams({url:guestLink, title:name, subtitle:'Scan to join the queue'})
+      const slip = 'https://emrahman.github.io/qr-slip/#' + params
+      $('#print').href = slip + '&layout=poster&print=1'
+      $('#fullscreen').href = slip + '&fullscreen=1'
       const code = new QRCode(-1, 0)
       code.addData(guestLink)
       code.make()

@@ -32,6 +32,9 @@ h2{font-size:32px;letter-spacing:-1px;overflow-wrap:anywhere;margin:14px 0 22px}
 #panel{display:grid;gap:14px}
 #live{font-size:14px;color:var(--green);font-weight:bold}
 .stats{background:#cbf5db;padding:20px;border-radius:14px;font-weight:bold}
+.nearly{background:#ffbd55}
+.turn{background:var(--green);color:white}
+.sr{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 strong{display:block;font-size:72px;letter-spacing:-4px}
 .row>*{flex:1}
 .qr-tools a{padding:14px 6px;border:1px solid var(--green);border-radius:11px;color:var(--green);font-weight:bold;text-decoration:none}

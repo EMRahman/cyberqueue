@@ -1,4 +1,5 @@
 import QRCode from 'qrcode-terminal/vendor/QRCode/index.js'
+import {NEARLY, PASSED, TURN, alertsOn, isNews, sound, stageOf, turnOff, turnOn} from './alert.js'
 
 const $ = selector => document.querySelector(selector)
 $('#help').onclick = () => $('dialog').showModal()
@@ -26,7 +27,7 @@ const [id, key] = location.hash.slice(1).split('/')
 const guestLink = location.origin + '/#' + id
 const number = n => n ? String(n).padStart(3, '0') : '—'
 const panel = $('#panel')
-let socket, retry = 1000, state, token
+let socket, retry = 1000, state, token, stage = null
 
 function connect() {
   $('#live').textContent = 'Connecting…'
@@ -57,7 +58,12 @@ function render({name, host, ticket, called, total, paused, ended, expires}) {
   const waiting = total - called
   const status = waiting + ' waiting · ' + total + ' of 100 tickets issued'
   const expiry = new Date(expires).toLocaleString([], {dateStyle:'short',timeStyle:'short'})
-  if (ended) { panel.textContent = 'This queue has ended. Thanks for coming!'; return }
+  if (ended) {
+    turnOff()
+    document.title = 'Queue ended · ' + name
+    panel.textContent = 'This queue has ended. Thanks for coming!'
+    return
+  }
   if (host) {
     if (!$('#next')) {
       panel.innerHTML = `<div class="stats">Now serving<strong></strong><span></span></div>
@@ -100,8 +106,21 @@ function render({name, host, ticket, called, total, paused, ended, expires}) {
     const message = ticket === called ? 'Your turn! Head over now.' :
       ticket < called ? 'Your number has been called.' :
       ahead === 0 ? 'You’re next!' : ahead + (ahead === 1 ? ' person ahead' : ' people ahead')
-    panel.innerHTML = `<div class="stats">Your ticket<strong>${number(ticket)}</strong>${message}</div>
-      <div>Now serving · ${number(called)}</div><small>Keep this page open for live updates.</small>`
+    const now = stageOf(ticket, called)
+    const headline = now === NEARLY ? 'You’re nearly up. ' + message : message
+    if (isNews(stage, now)) {
+      sound(now)
+      $('#alert').textContent = headline
+    }
+    if (stage !== now && now >= TURN) turnOff()
+    stage = now
+    document.title = (now === TURN ? '🔔 Your turn! · ' : now === NEARLY ? '🔔 Nearly up · ' : now === PASSED ? 'Called · ' : ahead + ' ahead · ') + name
+    const waits = now < TURN
+    const awake = 'wakeLock' in navigator ? ' Your screen will stay awake.' : ''
+    panel.innerHTML = `<div class="stats ${now === NEARLY ? 'nearly' : now === TURN ? 'turn' : ''}">Your ticket<strong>${number(ticket)}</strong>${now === NEARLY ? 'You’re nearly up<br>' : ''}${message}</div>
+      <div>Now serving · ${number(called)}</div>${waits ? `
+      <button class="alt" data-alerts>${alertsOn() ? '🔔 Alerts on · turn off' : '🔕 Turn on alerts'}</button>
+      <small>${alertsOn() ? 'We’ll chime when you’re nearly up. Keep this page open with your sound on.' + awake : 'Turn on alerts for a chime when you’re nearly up. Keep this page open.'}</small>` : ''}`
   } else {
     const blocked = total >= 100 || paused
     panel.innerHTML = `<div class="stats">Now serving<strong>${number(called)}</strong>${status}</div>
@@ -113,6 +132,12 @@ panel.onclick = async event => {
   const button = event.target.closest('button')
   if (!button) return
   const {copy, action} = button.dataset
+  if ('alerts' in button.dataset) {
+    alertsOn() ? turnOff() : turnOn()
+    render(state)
+    return
+  }
+  if (action === 'join') turnOn()
   if (copy) {
     const link = copy === 'host' ? location.href : guestLink
     try {
